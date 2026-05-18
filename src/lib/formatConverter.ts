@@ -10,17 +10,6 @@ export function getOutputExtension(format: OutputFormat): string {
   return map[format]
 }
 
-// 拡張子からOutputFormatを返す
-export function getOutputMimeType(ext: string): OutputFormat {
-  const map: Record<string, OutputFormat> = {
-    jpg: 'image/jpeg',
-    jpeg: 'image/jpeg',
-    png: 'image/png',
-    webp: 'image/webp',
-  }
-  return map[ext] ?? 'image/jpeg'
-}
-
 // バイト数を「1.2 MB」「340 KB」形式の文字列に変換する
 export function formatFileSize(bytes: number): string {
   if (bytes >= 1024 * 1024) {

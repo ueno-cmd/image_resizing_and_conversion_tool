@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { PresetConfig, ConvertOptions } from '../types'
 import { PRESETS } from '../lib/presets'
 import { CustomSizeInput } from './CustomSizeInput'
@@ -9,7 +8,10 @@ interface Props {
 }
 
 export function PresetSelector({ options, onOptionsChange }: Props) {
-  const [useCustomSize, setUseCustomSize] = useState(false)
+  // カスタムサイズモードかどうかを親stateから導出する（二重管理を避ける）
+  const useCustomSize = options.preset === null && (
+    options.customWidth !== null || options.customHeight !== null
+  )
 
   const selectPreset = (preset: PresetConfig) => {
     onOptionsChange({
@@ -21,10 +23,8 @@ export function PresetSelector({ options, onOptionsChange }: Props) {
   }
 
   const toggleCustomSize = () => {
-    const next = !useCustomSize
-    setUseCustomSize(next)
-    if (next) {
-      onOptionsChange({ ...options, preset: null })
+    if (!useCustomSize) {
+      onOptionsChange({ ...options, preset: null, customWidth: null, customHeight: null })
     } else {
       onOptionsChange({ ...options, customWidth: null, customHeight: null })
     }
@@ -39,7 +39,6 @@ export function PresetSelector({ options, onOptionsChange }: Props) {
             key={preset.id}
             type="button"
             onClick={() => {
-              setUseCustomSize(false)
               selectPreset(preset)
             }}
             disabled={useCustomSize}

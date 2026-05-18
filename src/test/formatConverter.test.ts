@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getOutputExtension, getOutputMimeType, formatFileSize, generateFileName } from '../lib/formatConverter'
+import { getOutputExtension, formatFileSize, generateFileName } from '../lib/formatConverter'
 
 describe('getOutputExtension', () => {
   it('image/jpeg → "jpg" を返すこと', () => {
@@ -12,28 +12,6 @@ describe('getOutputExtension', () => {
 
   it('image/webp → "webp" を返すこと', () => {
     expect(getOutputExtension('image/webp')).toBe('webp')
-  })
-})
-
-describe('getOutputMimeType', () => {
-  it('jpg → "image/jpeg" を返すこと', () => {
-    expect(getOutputMimeType('jpg')).toBe('image/jpeg')
-  })
-
-  it('png → "image/png" を返すこと', () => {
-    expect(getOutputMimeType('png')).toBe('image/png')
-  })
-
-  it('webp → "image/webp" を返すこと', () => {
-    expect(getOutputMimeType('webp')).toBe('image/webp')
-  })
-
-  it('jpeg → "image/jpeg" を返すこと', () => {
-    expect(getOutputMimeType('jpeg')).toBe('image/jpeg')
-  })
-
-  it('不正な拡張子 → デフォルトで "image/jpeg" を返すこと', () => {
-    expect(getOutputMimeType('unknown')).toBe('image/jpeg')
   })
 })
 

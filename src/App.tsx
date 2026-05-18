@@ -26,13 +26,14 @@ export default function App() {
   const { convertImage } = useImageProcessor(setConvertStatus)
 
   const handleImageLoaded = useCallback((newImageFile: ImageFile) => {
-    // 以前の変換結果のObject URLを解放する
+    // 以前の入力画像・変換結果のObject URLを解放する
+    if (imageFile) URL.revokeObjectURL(imageFile.objectUrl)
     if (convertResult) URL.revokeObjectURL(convertResult.objectUrl)
     setImageFile(newImageFile)
     setConvertResult(null)
     setConvertStatus('idle')
     setConvertError(null)
-  }, [convertResult])
+  }, [imageFile, convertResult])
 
   const handleConvert = async () => {
     if (!imageFile) return
