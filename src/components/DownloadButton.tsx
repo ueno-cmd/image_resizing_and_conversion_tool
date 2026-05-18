@@ -20,9 +20,32 @@ export function DownloadButton({ convertResult }: Props) {
     <button
       type="button"
       onClick={handleDownload}
-      className="w-full py-3 bg-green-500 text-white font-semibold rounded-xl hover:bg-green-600 transition-colors"
+      style={{
+        width: '100%',
+        padding: '14px',
+        background: 'var(--accent)',
+        border: 'none',
+        borderRadius: '8px',
+        color: '#141414',
+        fontSize: '13px',
+        fontFamily: "'DM Mono', monospace",
+        fontWeight: 500,
+        letterSpacing: '0.1em',
+        cursor: 'pointer',
+        transition: 'all 0.2s ease',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+      onMouseEnter={e => {
+        (e.currentTarget as HTMLButtonElement).style.background = 'var(--accent-dim)'
+        ;(e.currentTarget as HTMLButtonElement).style.boxShadow = '0 0 20px var(--accent-glow-strong)'
+      }}
+      onMouseLeave={e => {
+        (e.currentTarget as HTMLButtonElement).style.background = 'var(--accent)'
+        ;(e.currentTarget as HTMLButtonElement).style.boxShadow = 'none'
+      }}
     >
-      ダウンロード
+      DOWNLOAD
     </button>
   )
 }

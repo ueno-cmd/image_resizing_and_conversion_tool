@@ -1,3 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=DM+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg-base: #141414;
+  --bg-surface: #1e1e1e;
+  --bg-raised: #272727;
+  --bg-hover: #2f2f2f;
+  --border: #333333;
+  --border-subtle: #2a2a2a;
+  --accent: #e8a830;
+  --accent-dim: #c48a20;
+  --accent-glow: rgba(232, 168, 48, 0.15);
+  --accent-glow-strong: rgba(232, 168, 48, 0.25);
+  --text-primary: #f0ece4;
+  --text-secondary: #8a8480;
+  --text-muted: #555050;
+  --error: #e05a4a;
+  --error-bg: rgba(224, 90, 74, 0.1);
+  --warning: #d4972a;
+  --warning-bg: rgba(212, 151, 42, 0.1);
+  --success: #5aaa78;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Mono', 'Noto Serif JP', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* スクロールバー */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* フォーカスリング */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* range input */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-base);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+input[type="range"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* チェックボックス */
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+/* アニメーション */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-amber {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow-strong); }
+  50%       { box-shadow: 0 0 0 6px transparent; }
+}
+
+.animate-fade-slide {
+  animation: fadeSlideIn 0.3s ease both;
+}
+
+.processing-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--accent-dim) 0%,
+    var(--accent) 40%,
+    var(--accent-dim) 60%,
+    var(--accent-dim) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+

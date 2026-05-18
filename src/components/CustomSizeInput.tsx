@@ -13,6 +13,29 @@ function isValidPx(val: number): boolean {
   return val >= MIN_PX && val <= MAX_PX
 }
 
+const inputStyle: React.CSSProperties = {
+  width: '100px',
+  padding: '8px 12px',
+  background: 'var(--bg-raised)',
+  border: '1px solid var(--border)',
+  borderRadius: '6px',
+  color: 'var(--text-primary)',
+  fontSize: '13px',
+  fontFamily: "'DM Mono', monospace",
+  outline: 'none',
+  transition: 'border-color 0.15s',
+}
+
+const labelStyle: React.CSSProperties = {
+  display: 'block',
+  fontSize: '11px',
+  fontFamily: "'DM Mono', monospace",
+  color: 'var(--text-muted)',
+  letterSpacing: '0.08em',
+  marginBottom: '6px',
+  textTransform: 'uppercase',
+}
+
 export function CustomSizeInput({ options, onOptionsChange }: Props) {
   const handleWidth = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = parseInt(e.target.value, 10)
@@ -26,20 +49,18 @@ export function CustomSizeInput({ options, onOptionsChange }: Props) {
 
   const widthError =
     options.customWidth !== null && !isValidPx(options.customWidth)
-      ? `1〜${MAX_PX.toLocaleString()}px の範囲で入力してください`
+      ? `1〜${MAX_PX.toLocaleString()}px`
       : null
 
   const heightError =
     options.customHeight !== null && !isValidPx(options.customHeight)
-      ? `1〜${MAX_PX.toLocaleString()}px の範囲で入力してください`
+      ? `1〜${MAX_PX.toLocaleString()}px`
       : null
 
   return (
-    <div className="flex items-start gap-3">
+    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
       <div>
-        <label htmlFor="custom-width" className="block text-sm text-gray-600 mb-1">
-          幅（px）
-        </label>
+        <label htmlFor="custom-width" style={labelStyle}>幅 (px)</label>
         <input
           id="custom-width"
           type="number"
@@ -47,18 +68,30 @@ export function CustomSizeInput({ options, onOptionsChange }: Props) {
           max={MAX_PX}
           value={options.customWidth ?? ''}
           onChange={handleWidth}
-          className="w-28 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-          placeholder="例: 1200"
+          placeholder="1200"
+          style={{
+            ...inputStyle,
+            borderColor: widthError ? 'var(--error)' : 'var(--border)',
+          }}
+          onFocus={e => (e.target.style.borderColor = 'var(--accent)')}
+          onBlur={e => (e.target.style.borderColor = widthError ? 'var(--error)' : 'var(--border)')}
         />
         {widthError && (
-          <p role="alert" className="text-xs text-red-500 mt-1">{widthError}</p>
+          <p role="alert" style={{ fontSize: '11px', color: 'var(--error)', marginTop: '4px', fontFamily: "'DM Mono', monospace" }}>
+            {widthError}
+          </p>
         )}
       </div>
-      <span className="text-gray-400 mt-8">×</span>
+
+      <span style={{
+        color: 'var(--text-muted)',
+        fontSize: '18px',
+        marginTop: '28px',
+        fontFamily: "'DM Mono', monospace",
+      }}>×</span>
+
       <div>
-        <label htmlFor="custom-height" className="block text-sm text-gray-600 mb-1">
-          高さ（px）
-        </label>
+        <label htmlFor="custom-height" style={labelStyle}>高さ (px)</label>
         <input
           id="custom-height"
           type="number"
@@ -66,11 +99,18 @@ export function CustomSizeInput({ options, onOptionsChange }: Props) {
           max={MAX_PX}
           value={options.customHeight ?? ''}
           onChange={handleHeight}
-          className="w-28 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-          placeholder="例: 675"
+          placeholder="675"
+          style={{
+            ...inputStyle,
+            borderColor: heightError ? 'var(--error)' : 'var(--border)',
+          }}
+          onFocus={e => (e.target.style.borderColor = 'var(--accent)')}
+          onBlur={e => (e.target.style.borderColor = heightError ? 'var(--error)' : 'var(--border)')}
         />
         {heightError && (
-          <p role="alert" className="text-xs text-red-500 mt-1">{heightError}</p>
+          <p role="alert" style={{ fontSize: '11px', color: 'var(--error)', marginTop: '4px', fontFamily: "'DM Mono', monospace" }}>
+            {heightError}
+          </p>
         )}
       </div>
     </div>

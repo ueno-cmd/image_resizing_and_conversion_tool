@@ -20,15 +20,49 @@ function ImageCard({
   sizeBytes: number
 }) {
   return (
-    <div className="flex-1 min-w-0">
-      <p className="text-sm font-medium text-gray-600 mb-2">{label}</p>
-      <img
-        src={src}
-        alt={label}
-        className="w-full max-h-64 object-contain rounded-lg border border-gray-200 bg-gray-50"
-      />
-      <p className="text-xs text-gray-500 mt-2">
-        {width} × {height} px ／ {formatFileSize(sizeBytes)}
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <p style={{
+        fontSize: '11px',
+        fontFamily: "'DM Mono', monospace",
+        color: 'var(--text-muted)',
+        letterSpacing: '0.08em',
+        textTransform: 'uppercase',
+        marginBottom: '8px',
+      }}>
+        {label}
+      </p>
+      <div style={{
+        border: '1px solid var(--border)',
+        borderRadius: '8px',
+        overflow: 'hidden',
+        background: 'var(--bg-surface)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '140px',
+      }}>
+        <img
+          src={src}
+          alt={label}
+          style={{
+            width: '100%',
+            maxHeight: '240px',
+            objectFit: 'contain',
+            display: 'block',
+          }}
+        />
+      </div>
+      <p style={{
+        fontSize: '11px',
+        fontFamily: "'DM Mono', monospace",
+        color: 'var(--text-muted)',
+        marginTop: '6px',
+        letterSpacing: '0.02em',
+      }}>
+        {width} × {height}
+        <span style={{ marginLeft: '8px', color: 'var(--accent)', opacity: 0.8 }}>
+          {formatFileSize(sizeBytes)}
+        </span>
       </p>
     </div>
   )
@@ -36,7 +70,7 @@ function ImageCard({
 
 export function PreviewPanel({ imageFile, convertResult }: Props) {
   return (
-    <div className="flex gap-6">
+    <div style={{ display: 'flex', gap: '16px' }}>
       <ImageCard
         label="変換前"
         src={imageFile.objectUrl}
@@ -45,13 +79,21 @@ export function PreviewPanel({ imageFile, convertResult }: Props) {
         sizeBytes={imageFile.sizeBytes}
       />
       {convertResult && (
-        <ImageCard
-          label="変換後"
-          src={convertResult.objectUrl}
-          width={convertResult.width}
-          height={convertResult.height}
-          sizeBytes={convertResult.sizeBytes}
-        />
+        <>
+          <div style={{
+            width: '1px',
+            alignSelf: 'stretch',
+            background: 'var(--border)',
+            flexShrink: 0,
+          }} />
+          <ImageCard
+            label="変換後"
+            src={convertResult.objectUrl}
+            width={convertResult.width}
+            height={convertResult.height}
+            sizeBytes={convertResult.sizeBytes}
+          />
+        </>
       )}
     </div>
   )

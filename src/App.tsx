@@ -54,24 +54,61 @@ export default function App() {
     (convertOptions.preset !== null ||
       (convertOptions.customWidth !== null && convertOptions.customHeight !== null))
 
+  const isProcessing = convertStatus === 'processing'
+
   return (
-    <div className="min-h-screen bg-gray-100">
-      <div className="max-w-3xl mx-auto py-10 px-4 space-y-6">
+    <div style={{ minHeight: '100vh', background: 'var(--bg-base)' }}>
+      <div style={{ maxWidth: '680px', margin: '0 auto', padding: '48px 24px 80px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+
         {/* ヘッダー */}
-        <div>
-          <h1 className="text-2xl font-bold text-gray-800">SNS画像変換ツール</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            あなたの画像はサーバーに送られません。すべての処理はブラウザ内で完結します。
-          </p>
-        </div>
+        <header>
+          <h1 style={{
+            fontFamily: "'Noto Serif JP', serif",
+            fontSize: '22px',
+            fontWeight: 600,
+            color: 'var(--text-primary)',
+            letterSpacing: '0.06em',
+            marginBottom: '8px',
+          }}>
+            SNS 画像変換
+          </h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              fontSize: '11px',
+              fontFamily: "'DM Mono', monospace",
+              color: 'var(--text-muted)',
+              letterSpacing: '0.04em',
+              background: 'var(--bg-surface)',
+              border: '1px solid var(--border)',
+              borderRadius: '4px',
+              padding: '3px 8px',
+            }}>
+              <span style={{
+                width: '5px',
+                height: '5px',
+                borderRadius: '50%',
+                background: 'var(--success)',
+                display: 'inline-block',
+              }} />
+              BROWSER ONLY · NO UPLOAD
+            </span>
+          </div>
+        </header>
 
         {/* DropZone */}
         <DropZone onImageLoaded={handleImageLoaded} />
 
-        {/* プリセット選択（画像が読み込まれた後に表示） */}
+        {/* 画像読み込み後のUI */}
         {imageFile && (
           <>
+            {/* セクション区切り */}
+            <div style={{ borderTop: '1px solid var(--border-subtle)' }} />
+
             <PresetSelector options={convertOptions} onOptionsChange={setConvertOptions} />
+
             <ConvertOptionsPanel options={convertOptions} onOptionsChange={setConvertOptions} />
 
             {/* 変換ボタン */}
@@ -79,15 +116,51 @@ export default function App() {
               type="button"
               onClick={handleConvert}
               disabled={!canConvert}
-              className="w-full py-3 bg-blue-500 text-white font-semibold rounded-xl hover:bg-blue-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+              style={{
+                width: '100%',
+                padding: '14px',
+                background: canConvert
+                  ? (isProcessing ? 'transparent' : 'var(--bg-surface)')
+                  : 'var(--bg-surface)',
+                border: `1px solid ${canConvert ? 'var(--accent)' : 'var(--border)'}`,
+                borderRadius: '8px',
+                color: canConvert ? 'var(--accent)' : 'var(--text-muted)',
+                fontSize: '13px',
+                fontFamily: "'DM Mono', monospace",
+                fontWeight: 500,
+                letterSpacing: '0.1em',
+                cursor: canConvert ? 'pointer' : 'not-allowed',
+                transition: 'all 0.2s ease',
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+              className={isProcessing ? 'processing-shimmer' : undefined}
+              onMouseEnter={e => {
+                if (canConvert && !isProcessing) {
+                  (e.currentTarget as HTMLButtonElement).style.background = 'var(--accent-glow)'
+                }
+              }}
+              onMouseLeave={e => {
+                if (canConvert && !isProcessing) {
+                  (e.currentTarget as HTMLButtonElement).style.background = 'var(--bg-surface)'
+                }
+              }}
             >
-              {convertStatus === 'processing' ? '変換中…' : '変換する'}
+              {isProcessing ? '現像中…' : '変換する'}
             </button>
 
             {/* エラー表示 */}
             {convertError && (
-              <p role="alert" className="text-sm text-red-500">
-                {convertError}
+              <p role="alert" style={{
+                fontSize: '12px',
+                color: 'var(--error)',
+                fontFamily: "'DM Mono', monospace",
+                padding: '10px 14px',
+                background: 'var(--error-bg)',
+                borderRadius: '6px',
+                border: '1px solid rgba(224,90,74,0.2)',
+              }}>
+                ⚠ {convertError}
               </p>
             )}
 
@@ -95,7 +168,11 @@ export default function App() {
             <PreviewPanel imageFile={imageFile} convertResult={convertResult} />
 
             {/* ダウンロード */}
-            <DownloadButton convertResult={convertResult} />
+            {convertResult && (
+              <div className="animate-fade-slide">
+                <DownloadButton convertResult={convertResult} />
+              </div>
+            )}
           </>
         )}
       </div>

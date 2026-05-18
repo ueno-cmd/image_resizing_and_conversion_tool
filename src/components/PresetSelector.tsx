@@ -7,6 +7,20 @@ interface Props {
   onOptionsChange: (options: ConvertOptions) => void
 }
 
+// SNSごとのバッジカラー
+const SNS_COLOR: Record<string, string> = {
+  x: '#e8e8e8',
+  instagram: '#e4a0c8',
+  note: '#5aaa78',
+  youtube: '#e05a4a',
+  line: '#4aaa60',
+}
+
+function getSnsBadgeColor(id: string): string {
+  const key = Object.keys(SNS_COLOR).find(k => id.startsWith(k))
+  return key ? SNS_COLOR[key] : 'var(--text-muted)'
+}
+
 export function PresetSelector({ options, onOptionsChange }: Props) {
   // カスタムサイズモードかどうかを親stateから導出する（二重管理を避ける）
   const useCustomSize = options.preset === null && (
@@ -32,46 +46,133 @@ export function PresetSelector({ options, onOptionsChange }: Props) {
 
   return (
     <div>
-      <h2 className="text-lg font-semibold text-gray-700 mb-3">SNSプリセット</h2>
-      <div className="grid grid-cols-3 gap-3">
-        {PRESETS.map((preset) => (
-          <button
-            key={preset.id}
-            type="button"
-            onClick={() => {
-              selectPreset(preset)
-            }}
-            disabled={useCustomSize}
-            className={`
-              p-3 rounded-lg border-2 text-left transition-colors
-              ${!useCustomSize && options.preset?.id === preset.id
-                ? 'border-blue-500 bg-blue-50'
-                : 'border-gray-200 hover:border-blue-300 bg-white'
-              }
-              ${useCustomSize ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}
-            `}
-            aria-pressed={!useCustomSize && options.preset?.id === preset.id}
-          >
-            <p className="font-medium text-sm text-gray-800">{preset.name}</p>
-            <p className="text-xs text-gray-500 mt-1">{preset.description}</p>
-            <p className="text-xs text-gray-400">{preset.aspectRatio}</p>
-          </button>
-        ))}
+      <h2 style={{
+        fontFamily: "'Noto Serif JP', serif",
+        fontSize: '13px',
+        letterSpacing: '0.12em',
+        color: 'var(--text-muted)',
+        textTransform: 'uppercase',
+        marginBottom: '12px',
+      }}>
+        SNS プリセット
+      </h2>
+
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, 1fr)',
+        gap: '8px',
+      }}>
+        {PRESETS.map((preset) => {
+          const isSelected = !useCustomSize && options.preset?.id === preset.id
+          const badgeColor = getSnsBadgeColor(preset.id)
+          return (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => selectPreset(preset)}
+              disabled={useCustomSize}
+              aria-pressed={isSelected}
+              style={{
+                padding: '10px 12px',
+                background: isSelected ? 'var(--accent-glow)' : 'var(--bg-surface)',
+                border: `1px solid ${isSelected ? 'var(--accent)' : 'var(--border)'}`,
+                borderRadius: '8px',
+                textAlign: 'left',
+                cursor: useCustomSize ? 'not-allowed' : 'pointer',
+                opacity: useCustomSize ? 0.35 : 1,
+                transition: 'all 0.15s ease',
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+              onMouseEnter={e => {
+                if (!useCustomSize && !isSelected) {
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--accent-dim)'
+                  ;(e.currentTarget as HTMLButtonElement).style.background = 'var(--bg-raised)'
+                }
+              }}
+              onMouseLeave={e => {
+                if (!useCustomSize && !isSelected) {
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--border)'
+                  ;(e.currentTarget as HTMLButtonElement).style.background = 'var(--bg-surface)'
+                }
+              }}
+            >
+              {/* 選択時のアクセントバー */}
+              {isSelected && (
+                <div style={{
+                  position: 'absolute',
+                  top: 0, left: 0,
+                  width: '3px',
+                  height: '100%',
+                  background: 'var(--accent)',
+                  borderRadius: '8px 0 0 8px',
+                }} />
+              )}
+              <div style={{ paddingLeft: isSelected ? '6px' : 0, transition: 'padding 0.15s' }}>
+                {/* SNSバッジ */}
+                <span style={{
+                  display: 'inline-block',
+                  width: '6px',
+                  height: '6px',
+                  borderRadius: '50%',
+                  background: badgeColor,
+                  marginRight: '6px',
+                  verticalAlign: 'middle',
+                  marginBottom: '1px',
+                }} />
+                <span style={{
+                  fontSize: '12px',
+                  fontFamily: "'DM Mono', monospace",
+                  color: isSelected ? 'var(--accent)' : 'var(--text-primary)',
+                  letterSpacing: '-0.01em',
+                }}>
+                  {preset.name}
+                </span>
+                <div style={{
+                  fontSize: '10px',
+                  fontFamily: "'DM Mono', monospace",
+                  color: 'var(--text-muted)',
+                  marginTop: '4px',
+                  letterSpacing: '0.02em',
+                }}>
+                  {preset.width} × {preset.height}
+                  <span style={{ marginLeft: '6px', color: 'var(--text-muted)', opacity: 0.7 }}>
+                    {preset.aspectRatio}
+                  </span>
+                </div>
+              </div>
+            </button>
+          )
+        })}
       </div>
 
-      <div className="mt-4">
-        <label className="flex items-center gap-2 cursor-pointer w-fit">
+      {/* カスタムサイズトグル */}
+      <div style={{ marginTop: '14px' }}>
+        <label style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          cursor: 'pointer',
+          width: 'fit-content',
+        }}>
           <input
             type="checkbox"
             checked={useCustomSize}
             onChange={toggleCustomSize}
-            className="w-4 h-4 accent-blue-500"
+            style={{ accentColor: 'var(--accent)', width: 14, height: 14 }}
           />
-          <span className="text-sm text-gray-600">カスタムサイズを使う</span>
+          <span style={{
+            fontSize: '12px',
+            fontFamily: "'DM Mono', monospace",
+            color: 'var(--text-secondary)',
+            letterSpacing: '0.04em',
+          }}>
+            カスタムサイズを使う
+          </span>
         </label>
 
         {useCustomSize && (
-          <div className="mt-3">
+          <div style={{ marginTop: '12px' }} className="animate-fade-slide">
             <CustomSizeInput options={options} onOptionsChange={onOptionsChange} />
           </div>
         )}
