@@ -1,0 +1,77 @@
+import type { PresetConfig } from '../types'
+
+// SNSプリセット一覧
+export const PRESETS: PresetConfig[] = [
+  {
+    id: 'x-landscape',
+    name: 'X 投稿（横長）',
+    width: 1200,
+    height: 675,
+    aspectRatio: '16:9',
+    description: '推奨: 1200×675px',
+  },
+  {
+    id: 'x-square',
+    name: 'X 投稿（正方形）',
+    width: 1200,
+    height: 1200,
+    aspectRatio: '1:1',
+    description: '推奨: 1200×1200px',
+  },
+  {
+    id: 'x-icon',
+    name: 'X アイコン',
+    width: 400,
+    height: 400,
+    aspectRatio: '1:1',
+    description: '推奨: 400×400px',
+  },
+  {
+    id: 'instagram-portrait',
+    name: 'Instagram フィード（縦長）',
+    width: 1080,
+    height: 1350,
+    aspectRatio: '4:5',
+    description: '推奨: 1080×1350px',
+  },
+  {
+    id: 'instagram-square',
+    name: 'Instagram フィード（正方形）',
+    width: 1080,
+    height: 1080,
+    aspectRatio: '1:1',
+    description: '推奨: 1080×1080px',
+  },
+  {
+    id: 'instagram-icon',
+    name: 'Instagram アイコン',
+    width: 320,
+    height: 320,
+    aspectRatio: '1:1',
+    description: '推奨: 320×320px',
+  },
+  {
+    id: 'note-thumbnail',
+    name: 'note サムネイル',
+    width: 1280,
+    height: 670,
+    aspectRatio: '1.91:1',
+    description: '推奨: 1280×670px',
+  },
+  {
+    id: 'youtube-thumbnail',
+    name: 'YouTube サムネイル',
+    width: 1280,
+    height: 720,
+    aspectRatio: '16:9',
+    description: '推奨: 1280×720px',
+  },
+  {
+    id: 'line-timeline',
+    name: 'LINE タイムライン',
+    width: 1040,
+    height: 1040,
+    aspectRatio: '1:1',
+    description: '推奨: 1040×1040px',
+  },
+]
