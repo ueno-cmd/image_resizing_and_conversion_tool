@@ -20,7 +20,6 @@ lerna-debug.log*
 # エディタ設定
 .vscode/*
 !.vscode/extensions.json
-.idea
 *.suo
 *.ntvs*
 *.njsproj
